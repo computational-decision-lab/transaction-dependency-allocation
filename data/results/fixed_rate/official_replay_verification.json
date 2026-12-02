@@ -1,0 +1,1132 @@
+{
+  "status": "passed",
+  "fixtures": 160,
+  "raw_transaction_acceptances": 1920,
+  "all_candidate_orders_match": true,
+  "blocks": 905,
+  "initial_mempool_snapshots": 160,
+  "binary_sha256": "dae69848ae9aaadcc3aa697d1c92b1283273a59c8d87b220b29ddc2813e25eb6",
+  "cases": [
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed000_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed000_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed000_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed000_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed001_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed001_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed001_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed001_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed002_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed002_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed002_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed002_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed003_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed003_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed003_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed003_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed004_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed004_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed004_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed004_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed005_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed005_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed005_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed005_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed006_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed006_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed006_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed006_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed007_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed007_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed007_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed007_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed008_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed008_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed008_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed008_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed009_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed009_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed009_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed009_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed010_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed010_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed010_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed010_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed011_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed011_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed011_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed011_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed012_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed012_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed012_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed012_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed013_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed013_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed013_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed013_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed014_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed014_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed014_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed014_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed015_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed015_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed015_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed015_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed016_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed016_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed016_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed016_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed017_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed017_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed017_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed017_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed018_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed018_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed018_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed018_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed019_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed019_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed019_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed019_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed020_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed020_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed020_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed020_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed021_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed021_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed021_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed021_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed022_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed022_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed022_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed022_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed023_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed023_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed023_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed023_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed024_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed024_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed024_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed024_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed025_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed025_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed025_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed025_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed026_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed026_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed026_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed026_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed027_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed027_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed027_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed027_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed028_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed028_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed028_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed028_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed029_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed029_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed029_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed029_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed030_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed030_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed030_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed030_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed031_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed031_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed031_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed031_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed032_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed032_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed032_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed032_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed033_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed033_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed033_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed033_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed034_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed034_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed034_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed034_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed035_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed035_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed035_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed035_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed036_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed036_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed036_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed036_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed037_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed037_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed037_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed037_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed038_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed038_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed038_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed038_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed039_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed039_chain.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_equal_simultaneous_seed039_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 3,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    },
+    {
+      "fixture": "fixed_rate_size_cap4_heterogeneous_simultaneous_seed039_star.json",
+      "all_candidate_orders_equal": true,
+      "blocks": 8,
+      "accepted_transactions": 12,
+      "initial_mempool_snapshot_matches": true
+    }
+  ],
+  "scope": "Wallet-free raw-chain replay; official release versus source build; all extended Core trajectory blocks and declared arrivals"
+}

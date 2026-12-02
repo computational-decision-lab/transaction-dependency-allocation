@@ -1,0 +1,1454 @@
+{
+  "arrival_rule": "arrivals immediately after prior block; latency from own arrival",
+  "binary_sha256": "6f231b4c58f5a152774c981e2d3dee81fce6f08c9e81643435321b72e670ffb6",
+  "classification": "exploratory_followup",
+  "created_unix": 1796005137.7904866,
+  "fee_matching": "label fees scale exactly with virtual size; the original label fee rates are held fixed",
+  "horizon": "4800 seconds per transaction; extra calendar block for late arrivals",
+  "jobs": [
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 0,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 0,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 0,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 0,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 1,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 1,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 1,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 1,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 2,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 2,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 2,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 2,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 3,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 3,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 3,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 3,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 4,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 4,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 4,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 4,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 5,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 5,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 5,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 5,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 6,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 6,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 6,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 6,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 7,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 7,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 7,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 7,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 8,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 8,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 8,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 8,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 9,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 9,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 9,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 9,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 10,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 10,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 10,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 10,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 11,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 11,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 11,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 11,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 12,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 12,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 12,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 12,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 13,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 13,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 13,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 13,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 14,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 14,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 14,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 14,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 15,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 15,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 15,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 15,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 16,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 16,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 16,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 16,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 17,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 17,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 17,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 17,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 18,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 18,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 18,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 18,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 19,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 19,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 19,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 19,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 20,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 20,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 20,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 20,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 21,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 21,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 21,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 21,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 22,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 22,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 22,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 22,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 23,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 23,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 23,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 23,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 24,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 24,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 24,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 24,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 25,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 25,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 25,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 25,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 26,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 26,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 26,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 26,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 27,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 27,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 27,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 27,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 28,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 28,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 28,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 28,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 29,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 29,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 29,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 29,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 30,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 30,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 30,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 30,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 31,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 31,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 31,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 31,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 32,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 32,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 32,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 32,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 33,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 33,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 33,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 33,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 34,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 34,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 34,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 34,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 35,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 35,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 35,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 35,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 36,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 36,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 36,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 36,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 37,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 37,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 37,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 37,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 38,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 38,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 38,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 38,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 39,
+      "size_mode": "equal",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 39,
+      "size_mode": "heterogeneous",
+      "topology": "chain"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 39,
+      "size_mode": "equal",
+      "topology": "star"
+    },
+    {
+      "arrival_mode": "simultaneous",
+      "capacity": 4,
+      "family": "fixed_rate_size",
+      "fee_mode": "fixed_rate",
+      "seed": 39,
+      "size_mode": "heterogeneous",
+      "topology": "star"
+    }
+  ],
+  "size_construction": "Taproot output count 6/13/28; padding data payload 0/14/21 bytes; exact vsize 326/652/1304",
+  "source_commit": "6574cb40869b96b9ffc79c19dc8f4e467d60f321",
+  "source_sha256": "5b1604c5fd91557c5b7a5bc45b4458abffe65af58b3c1a039bc8ab6ff63a0c85",
+  "status": "fixed_before_execution"
+}

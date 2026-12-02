@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Executed ICBC v2 matched 12-transaction fixture",
+  "title": "Executed matched 12-transaction fixture, version 2",
   "type": "object",
   "properties": {
     "cleanup_block": {

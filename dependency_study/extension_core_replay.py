@@ -104,7 +104,7 @@ def main():
                 capacity = cap
             trajectory=next(t for t in data['trajectories'] if t['policy']=='cluster')
             start=int.from_bytes(bytes.fromhex(trajectory['blocks'][0]['raw_block'])[68:72],'little')-600
-            inserted=set();orders=[]
+            inserted=set();orders=[];snapshot_match=False
             for block in trajectory['blocks']:
                 mocktime=start+(block['step']-1)*600
                 rpc('setmocktime',mocktime)
@@ -114,6 +114,15 @@ def main():
                         inserted.add(tx['txid'])
                 require(set(rpc('getrawmempool'))==set(block['before']['txids']),'arrival-state mismatch')
                 mocktime=start+block['step']*600;rpc('setmocktime',mocktime)
+                if block['step']==1 and 'initial_mempool' in trajectory:
+                    snapshot=trajectory['initial_mempool']
+                    for cluster in snapshot['clusters']:
+                        representative=cluster['chunks'][0]['txs'][0]
+                        require(rpc('getmempoolcluster',representative)==cluster,
+                                f'official initial chunk data differ for {path.name}')
+                    require(rpc('getmempoolfeeratediagram')==snapshot['feerate_diagram'],
+                            f'official initial fee diagram differs for {path.name}')
+                    snapshot_match=True
                 template=rpc('getblocktemplate',{'rules':['segwit']})
                 got=[x['txid'] for x in template['transactions']]
                 require(got==block['txids'],f'official candidate order differs for {path.name}/{block["step"]}')
@@ -125,11 +134,13 @@ def main():
             require(rpc('submitblock',data['cleanup_block']) is None,'funding continuation rejected')
             require(not rpc('getrawmempool'),'cleanup leaves mempool')
             report.append(dict(fixture=path.name,all_candidate_orders_equal=True,
-                               blocks=len(orders),accepted_transactions=len(inserted)))
+                               blocks=len(orders),accepted_transactions=len(inserted),
+                               initial_mempool_snapshot_matches=snapshot_match))
             if len(report) % 100 == 0:
                 print(json.dumps(dict(checked=len(report))), flush=True)
         summary = dict(status="passed", fixtures=len(report), raw_transaction_acceptances=12*len(report),
             all_candidate_orders_match=True, blocks=sum(r["blocks"] for r in report),
+            initial_mempool_snapshots=sum(r['initial_mempool_snapshot_matches'] for r in report),
             binary_sha256=hashlib.sha256(args.binary.read_bytes()).hexdigest(), cases=report,
             scope="Wallet-free raw-chain replay; official release versus source build; all extended Core trajectory blocks and declared arrivals")
         (args.output / "verification.json").write_text(json.dumps(summary, indent=2) + "\n")

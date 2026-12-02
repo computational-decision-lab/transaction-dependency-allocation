@@ -1,4 +1,4 @@
-"""Build evidence-focused ICBC figures from the released reported estimates.
+"""Build evidence-focused Dependency figures from the released reported estimates.
 
 The script deliberately uses only values already reported in the paper's
 generated tables and prose.  It writes vector PDF and raster PNG variants so
@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, Rectangle
+import subprocess
 
 
 ROOT = Path(__file__).resolve().parent
@@ -44,34 +44,25 @@ def save(fig, stem: str) -> None:
 
 
 def confirmation_order() -> None:
-    """Illustrate identity reshuffling with equal confirmation counts."""
-    fig, axes = plt.subplots(2, 1, figsize=(7.0, 3.15), sharex=True)
-    colors = {"P": "#e5c07b", "C": "#4f7cac", "U": "#7f8c8d", "V": "#9aa6b2"}
-    names = {"P": "P  parent\n2 sat/vB", "C": "C  child\n100 sat/vB", "U": "U  unrelated\n40 sat/vB", "V": "V  unrelated\n39 sat/vB"}
-    rows = [("Scalar fee-rate rule", [["U", "V"], ["P", "C"]]), ("Package-aware rule", [["P", "C"], ["U", "V"]])]
-    for ax, (title, blocks) in zip(axes, rows):
-        ax.set_xlim(-0.1, 2.1)
-        ax.set_ylim(0, 1)
-        ax.set_yticks([])
-        ax.set_xticks([0.5, 1.5], ["Block 1", "Block 2"])
-        ax.set_title(title, loc="left", pad=4, fontweight="bold")
-        for b, txs in enumerate(blocks):
-            ax.add_patch(Rectangle((b + 0.05, 0.12), 0.90, 0.72, fill=False, ec="#404040", lw=0.9))
-            for i, tx in enumerate(txs):
-                y = 0.52 if i == 0 else 0.20
-                ax.add_patch(Rectangle((b + 0.12, y), 0.76, 0.23, fc=colors[tx], ec="white", lw=0.8))
-                ax.text(b + 0.50, y + 0.115, names[tx], ha="center", va="center", fontsize=7.3, linespacing=0.95)
-        ax.text(2.06, 0.50, "same 2 tx/block", ha="right", va="center", fontsize=7.2, color="#555555")
-    # Brackets make the identity change explicit without implying measured user welfare.
-    axes[1].annotate("U and V wait one\nadditional block", xy=(1.50, 0.56), xytext=(1.78, 0.92),
-                     arrowprops=dict(arrowstyle="-[", lw=0.9, color="#8b0000", connectionstyle="arc3,rad=-0.15"),
-                     fontsize=7.5, ha="center", color="#8b0000")
-    axes[1].annotate("P is lifted by C's fee", xy=(0.50, 0.64), xytext=(0.46, 0.90),
-                     arrowprops=dict(arrowstyle="->", lw=0.9, color="#1f4e79"), fontsize=7.5, ha="center", color="#1f4e79")
-    fig.text(0.5, 0.012, "Illustrative example: both selectors yield waiting-time multiset {1, 1, 2, 2}; only the identities assigned to each block change.",
-             ha="center", va="bottom", fontsize=7.5, color="#444444")
-    fig.tight_layout(rect=(0, 0.07, 1, 1), h_pad=0.35)
-    save(fig, "confirmation_order_mechanism")
+    """Compile the editable standalone TikZ mechanism illustration."""
+    source = OUT / "confirmation_order_mechanism.tex"
+    subprocess.run(
+        ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", source.name],
+        cwd=OUT,
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    subprocess.run(
+        ["pdftoppm", "-png", "-r", "180", "-singlefile", source.with_suffix(".pdf").name,
+         source.with_suffix("").name],
+        cwd=OUT,
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
 
 
 def heatmap(ax, values, title, cmap, vmin, vmax, fmt="{:.2f}"):

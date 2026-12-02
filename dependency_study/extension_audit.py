@@ -1,6 +1,7 @@
 """Offline byte/arrival/optimization checks, independent of experiment runner."""
 import argparse
 from collections import defaultdict
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 from .independent import reconstruct, parse_block, validate_selection, require
 from .reference_selectors import reference_select
 from .analyze import interval
+from .audit import sat, validate_clusters
 
 
 def optimum(rows,budget):
@@ -52,6 +54,8 @@ def audit_fixture(d):
     arrivals={r['txid']:r['arrival_seconds'] for r in d['transactions']}
     rates=random.Random(d['seed']).sample(range(2,121),12)
     rates[0],rates[1]=1,160+d['seed']%19
+    fee_mode=d.get('fee_mode','fixed_total')
+    require(fee_mode in ('fixed_total','fixed_rate'),'unknown fee treatment')
     for r in d['transactions']:
         i=r['label']
         expected_arrival=(0 if d['arrival_mode']=='simultaneous' else
@@ -61,7 +65,8 @@ def audit_fixture(d):
         require(r['arrival_seconds']==expected_arrival,'declared arrival treatment mismatch')
         require(r['arrival_index']==i,'insertion rank mismatch')
         require(r['weight']==1304*factor and r['vsize']==326*factor,'declared size treatment mismatch')
-        require(r['fee_sat']==326*rates[i]+i,'fee seed mismatch')
+        base_fee=326*rates[i]+i
+        require(r['fee_sat']==base_fee*(factor if fee_mode=='fixed_rate' else 1),'fee seed mismatch')
     budget=d['capacity']*1304;result=[]
     initial_optimum=optimum([r for r in rows if arrivals[r['txid']]<600],budget)
     for trajectory in d['trajectories']:
@@ -98,7 +103,7 @@ def audit_fixture(d):
                 'incomplete follow-up')
         burdens={x:min(4800,confirmed[x]-arrivals[x])/600 if x in confirmed else 8 for x in byid}
         events={e['txid']:e for e in trajectory['events']}
-        require(len(events)==12,'terminal count mismatch')
+        require(set(events)==set(byid) and len(trajectory['events'])==12,'terminal count mismatch')
         for x,e in events.items():
             require(e['time']/600==burdens[x],'waiting clock mismatch')
             cause='confirmed' if x in confirmed and confirmed[x]-arrivals[x]<=4800 else 'censored'
@@ -106,14 +111,32 @@ def audit_fixture(d):
         b=np.array(list(burdens.values()))
         mean=float(b.mean());g=float(np.abs(b[:,None]-b).sum()/(2*len(b)*b.sum()))
         unrelated=float(np.mean([v for x,v in burdens.items() if byid[x]['label']>=6]))
+        incidence=sum(e['cause']=='confirmed' for e in events.values())/12
+        require(trajectory['outcomes']['confirmation_incidence']==incidence,'confirmation incidence mismatch')
         np.testing.assert_allclose([mean,g,unrelated],[trajectory['outcomes']['mean_burden'],
-            trajectory['outcomes']['gini'],trajectory['unrelated_outcomes']['mean_burden']],atol=1e-12)
+            trajectory['outcomes']['gini'],trajectory['unrelated_outcomes']['mean_burden']],atol=1e-12,rtol=0)
         first=trajectory['blocks'][0];fstar=first['exact_optimum']['fee_sat']
-        result.append(dict(family=d['family'],capacity=d['capacity'],size=d['size_mode'],
+        record=dict(family=d['family'],capacity=d['capacity'],size=d['size_mode'],fee_mode=fee_mode,
             arrival=d['arrival_mode'],seed=d['seed'],topology=d['topology'],policy=trajectory['policy'],
             mean_burden=mean,gini=g,unrelated_burden=unrelated,first_fee_sat=first['fee_sat'],
             first_utilization=first['weight']/budget,optimality_gap=1-first['fee_sat']/fstar if fstar else 0,
-            initial_optimal_fee=fstar,blocks=len(trajectory['blocks'])))
+            first_fee_capture=first['fee_sat']/fstar if fstar else None,
+            confirmation_incidence=incidence,initial_optimal_fee=fstar,blocks=len(trajectory['blocks']),
+            confirmations_per_block=[len(block['txids']) for block in trajectory['blocks']])
+        if fee_mode=='fixed_rate' and trajectory['policy']=='cluster':
+            snapshot=trajectory['initial_mempool']
+            require(set(snapshot['raw_mempool'])==set(first['before']['txids']),'initial snapshot mismatch')
+            validate_clusters(snapshot,rows)
+            premiums={}
+            for cluster in snapshot['clusters']:
+                for chunk in cluster['chunks']:
+                    package_rate=Fraction(4*sat(chunk['chunkfee']),chunk['chunkweight'])
+                    for txid in chunk['txs']:
+                        row=byid[txid]
+                        premium=package_rate-Fraction(row['fee_sat'],row['vsize'])
+                        premiums[str(row['label'])]=float(premium)
+            record['dependency_premium_sat_vb']=premiums
+        result.append(record)
     return result
 
 

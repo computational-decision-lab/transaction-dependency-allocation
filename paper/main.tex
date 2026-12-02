@@ -5,36 +5,38 @@
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 \input{publication_tables}
-\input{generated/icbc_dependency/numbers.tex}
-\input{generated/icbc_dependency/version_numbers.tex}
-\input{generated/icbc_dependency/extension_numbers.tex}
+\input{generated/dependency/numbers.tex}
+\input{generated/dependency/version_numbers.tex}
+\input{generated/dependency/extension_numbers.tex}
+\input{generated/dependency/fixed_rate_numbers.tex}
+\input{generated/dependency/public_block_context.tex}
 \input{generated/release_stamp.tex}
 \title{Who Pays for the Parent?\\Transaction Dependency, Blockspace Allocation, and Confirmation-Delay Redistribution in Bitcoin}
 \ifdefined\AnonymousBuild
 \author{\IEEEauthorblockN{Anonymous submission}}
 \else
-\author{\IEEEauthorblockN{Anonymous submission}\thanks{Public code and compact results: \protect\href{https://github.com/computational-decision-lab/transaction-dependency-allocation}{GitHub repository}; public data index: \protect\href{https://huggingface.co/buckets/computational-decision-lab/transaction-dependency-allocation}{Hugging Face bucket}.}}
+\author{\IEEEauthorblockN{Anonymous submission}\thanks{Code and results: \protect\href{https://github.com/computational-decision-lab/transaction-dependency-allocation/tree/v2026.12.02}{GitHub (v2026.12.02)}. Data index: \protect\href{https://huggingface.co/buckets/computational-decision-lab/transaction-dependency-allocation}{Hugging Face}.}}
 \fi
 \begin{document}
 \maketitle
 \pagestyle{plain}
 \begin{abstract}
-Which transactions wait when a high-fee child accelerates its parent? Under Child Pays for Parent (CPFP), a high-fee child can raise a low-fee parent's effective selection priority, potentially displacing unrelated transactions from scarce blockspace. We measure this redistribution in valid, signed transaction graphs run through Bitcoin Core v31.0 on Regtest. Across 800 matched fixtures (12 equal-weight simultaneous transactions, 40 fee seeds, five topologies, and four block-weight budgets), the four-slot chain increases unrelated restricted waiting by +\ICBCFourChainDelay{} blocks (95\% interval \ICBCFourChainInterval{}) and first-block fees by +\ICBCFourChainFee{} sat relative to scalar selection, versus \ICBCFourChainAncestorDelay{} blocks (95\% interval \ICBCFourChainAncestorInterval{}) and \ICBCFourChainAncestorFee{} sat relative to ancestor-package selection. In the 100-seed extension, Core versus scalar increases unrelated waiting by \ICBCExtFourChainRU{} blocks (95\% interval \ICBCExtFourChainRUCI{}). Mean delay and Gini remain invariant in these equal-size, simultaneous comparisons, consistent with confirmation-count invariance. A v30.2 template replay selects the same initial set as v31.0 in \ICBCVersionMatchedSets{} of \ICBCReplayFixtures{} cases. An exploratory ten-seed heterogeneous-size diagnostic shifts the estimate to \ICBCDiagHeteroSimRU{} blocks (95\% interval \ICBCDiagHeteroSimRUCI{}), indicating sensitivity rather than a conclusive sign reversal. Independent reconstruction and official-binary replay audit the archived blocks. These single-node synthetic results concern transaction identifiers, not Mainnet delays, user identities, or welfare.
+When blockspace is scarce, Child Pays for Parent (CPFP) raises a package's priority so a high-fee child can move its parent into an earlier block. Which unrelated transactions wait instead? We measure this redistribution across 800 matched, signed transaction sets on Bitcoin Core v31.0 Regtest. In the equal-size, simultaneous four-slot chain, unrelated transactions incur \DependencyFourChainDelay{} more blocks of restricted nonconfirmation time under Core than under scalar fee-rate selection (95\% interval \DependencyFourChainInterval{}), while the contrast between Core and ancestor-package selection is \DependencyFourChainAncestorDelay{} blocks (\DependencyFourChainAncestorInterval{}). Matching per-block confirmation counts leave mean restricted burden and Gini unchanged. At fixed individual fee rates, mixed sizes produce a chain Core-minus-scalar contrast of \DependencyFixedChainMixedUnrelated{} blocks for unrelated waiting, raise mean waiting for the full cohort by \DependencyFixedChainMixedMean{} blocks, and change eight-block confirmation incidence by \DependencyFixedChainMixedConfirmation{} percentage points. In the four-slot star, the unrelated-wait contrast shifts from +0.546 to -0.212 blocks. Together, these controlled results show how the comparator, topology, and transaction size shape both who waits and how the cohort is affected.
 \end{abstract}
 \begin{IEEEkeywords}
 Bitcoin, cluster mempool, CPFP, blockspace allocation, confirmation delay, reproducibility
 \end{IEEEkeywords}
 
 \section{Introduction}
-Under matched demand, two block-selection rules can yield identical mean confirmation delay and Gini coefficients while confirming different transactions first. Under Child Pays for Parent (CPFP), a high-fee child can raise its unconfirmed parent's effective selection priority and displace unrelated transactions into later blocks. When equal-weight transactions arrive simultaneously and each selector confirms the same count per block, aggregate delay metrics mask this identity-level reordering. We study this distinction with valid signed transaction graphs in Bitcoin Core v31.0 on Regtest, measuring which transaction identities gain priority and which are displaced.
+An earlier parent confirmation is a local priority gain. The harder question is who waits in its place and whether aggregate delay changes. Under simultaneous arrival, equal per-step confirmation counts through a common horizon, and identical burden weighting, two selectors yield the same aggregate delay mean and Gini coefficient even when different transactions confirm. Child Pays for Parent (CPFP) provides a concrete dependency mechanism for testing this distinction. Using matched, signed transaction graphs in Bitcoin Core v31.0 on Regtest, we measure which transactions are displaced and identify the tested configurations in which aggregate delay also changes.
 
-The economic importance of transaction ordering is established. Fee-market models connect congestion and waiting with user bids and mining incentives~\cite{easley2019,huberman2021}; mechanism-design research studies which payment rules make those incentives compatible~\cite{roughgarden2024,stablefees2023}. Historical Bitcoin evidence also shows that client defaults and major intermediaries shape fee practices~\cite{moser2015}. Kamada and Noda~\cite{kamada2025} jointly model dynamic user bidding and miner operation. Queueing studies derive fee-dependent confirmation times~\cite{kasahara2019,kawase2020}, and a mempool risk-process model links waiting-time distributions to fee choice~\cite{gundlach2024}. These perspectives explain the incentives around blockspace. Reward-instability and mining-gap models allow fees to alter mining behavior~\cite{carlsten2016,tsabary2018}. Our experiment fixes bids and the block schedule to isolate the allocation step: given the same offered fees and transaction weights, which transaction identities obtain scarce space, and what can aggregate delay statistics reveal about that choice?
+Fee-market and mechanism-design studies connect congestion and waiting with bidding, payment rules, and mining incentives~\cite{easley2019,huberman2021,roughgarden2024,stablefees2023,moser2015,kamada2025}. Queueing models link fees to confirmation times~\cite{kasahara2019,kawase2020,gundlach2024}, while variable rewards can alter mining behavior~\cite{carlsten2016,tsabary2018}. Holding bids and block times fixed, we isolate which transactions obtain scarce space and what aggregate delay reveals about that allocation.
 
-CPFP mechanisms are established practice. Bitcoin Core v31.0 implements cluster mempool: transactions partition into connected components, each linearized into fee-rate chunks that serve as selection units~\cite{bitcoin_core31,core_design31}. Mollakhani, Wuille and Guo study dependency-respecting linearization algorithms and evaluate them on realistic and synthetic mempools~\cite{linearization2026}. We use the pinned v31.0 implementation rather than propose a new algorithm. Our contribution is a controlled downstream allocation benchmark that separates three distinct objects: the priority premium assigned to a selection unit, the displacement of unrelated transactions, and the aggregate confirmation-time distribution.
+Bitcoin Core v31.0 groups unconfirmed transactions into connected clusters and orders fee-rate chunks for selection~\cite{bitcoin_core31,core_design31}. Mollakhani, Wuille, and Guo study the underlying linearization problem~\cite{linearization2026}. Using the pinned implementation, our benchmark separates the chunk priority premium, the displacement of unrelated transactions, and the aggregate confirmation-time distribution.
 
-We construct valid topology interventions by signing new transactions for every graph while matching each label's fee, size, weight, and insertion rank. Three selectors operate on each matched set, and Core generates and validates their blocks. This yields 800 fixtures and 2,400 trajectories, with raw transactions, funding outputs, templates, blocks, and independent reconstruction retained. The resulting benchmark couples an implementation-level comparison with a simple interpretive test: identical per-block confirmation counts must preserve the aggregate burden distribution.
+For every graph, we sign new transactions while matching each label's fee, size, weight, and insertion rank. Three selectors operate on each matched set, and Core generates and validates their blocks. This yields 800 fixtures and 2,400 trajectories, with raw transactions, funding outputs, templates, and blocks retained for independent reconstruction. Under simultaneous arrivals, a common block schedule, and a common horizon, matching per-block confirmation counts preserve the aggregate burden distribution.
 
-The four-slot chain illustrates why both the benchmark and its comparison rule matter. Relative to scalar selection, Core raises unrelated waiting and first-block fees; relative to ancestor-package selection, both contrasts reverse sign. Aggregate mean waiting and Gini are unchanged in both cases. Priority redistribution therefore has no baseline-free sign, and need not worsen aggregate inequality. Separate replacement trials examine acceptance thresholds as an auxiliary channel distinct from block selection. These findings concern controlled synthetic demand and one node's policy; they do not identify Mainnet miner behavior or user welfare.
+The four-slot chain illustrates why the comparison rule matters. Relative to scalar selection, Core raises unrelated waiting and first-block fees. Relative to ancestor-package selection, it lowers both. Mean waiting and Gini remain unchanged in both cases. We then vary size at fixed individual fee rates. Wallet and block-builder researchers can use these matched cases to test transaction-level delay alongside aggregate outcomes and fee capture.
 
 \section{Mechanism, estimands and identification}
 \subsection{Transactions and feasible allocation}
@@ -81,7 +83,7 @@ Equal weights and full utilization provide a transparent example. Consider four 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.82\textwidth]{generated/icbc_dependency/figures/icbc_confirmation_order_mechanism.pdf}
+\includegraphics[width=.82\textwidth]{generated/dependency/figures/confirmation_order_mechanism.pdf}
 \caption{Illustrative confirmation-order mechanism. The same four transactions are scheduled with two transaction slots per block. Scalar fee-rate ordering confirms the unrelated pair first, whereas package-aware ordering confirms the low-fee parent together with its high-fee child. Each selector confirms two transactions in each block, so the waiting-time multiset is identical even though the identities that wait change. This figure is an analytical illustration, not an additional experiment or a Mainnet estimate.}
 \label{fig:confirmation_order_mechanism}
 \end{figure*}
@@ -111,25 +113,28 @@ For each seed, label-level fees, sizes, weights, and insertion ranks match exact
 
 Budgets accommodate 2, 4, 6, or 12 transactions per block, yielding 800 graph/seed/budget fixtures and 2,400 selector trajectories. Candidate blocks are generated through Core's \texttt{generateblock}. Raw blocks establish inclusion. Branch invalidation restores the exact signed transaction set between selectors; equal-size distinct coinbase scripts avoid reusing an invalidated block hash. Mock time advances in 600-second steps, so delays are controlled block schedules, not sampled Mainnet block intervals.
 
-The two-slot budget, and some four-slot star cases, are stress conditions: a high-rate chunk may exceed the entire block budget and remain excluded at every subsequent step. Default Mainnet block capacity is much larger than a default cluster size, so this specific permanent-exclusion construction is not presented as a typical Mainnet failure mode. The twelve-slot setting is a no-congestion control. Separate 64- and 65-transaction chains test the cluster-count boundary without entering the twelve-transaction causal matrix.
+The two-slot budget and some four-slot star cases are stress conditions in which a high-rate chunk may exceed the block budget. The twelve-slot setting is a no-congestion control. Separate 64- and 65-transaction chains test the cluster-count boundary.
 
 \subsection{Size, arrival, precision, and version extensions}
-An exploratory follow-up adds \ICBCExtFixtures{} fixtures and \ICBCExtTrajectories{} selector trajectories: two size assignments, three arrival schedules, four graphs (independent, CPFP, chain, star), two weight budgets, and ten fee seeds. Heterogeneous sizes are exactly 326, 652, and 1,304 vB, obtained with 6, 13, or 28 Taproot outputs and explicit data padding. Labels have fixed size factors $(1,4,2,1,2,4,1,2,4,1,2,4)$. Fees match by label across topology and size treatments, so changing size also changes fee rates and offered weight. Budgets remain $4\times1304$ or $6\times1304$ WU, not counts of heterogeneous transactions.
+The fixed-rate sizing experiment pairs equal and heterogeneous sizes within each of \DependencyFixedRateSeeds{} fee seeds and each of two graphs, chain and star. Each label has a 326-vB baseline with integer fee $f_i^{326}$. The heterogeneous treatment sets $v_i=326s_i$ and $f_i=s_i f_i^{326}$, where $(s_i)=(1,4,2,1,2,4,1,2,4,1,2,4)$. This preserves each label's exact satoshi-per-vByte rate, including its label offset. We construct sizes of 326, 652, and 1,304~vB using 6, 13, or 28 Taproot outputs and data padding. Both arms use the three selectors, simultaneous arrivals, a 5,216-WU budget, and eight scheduled blocks. In the heterogeneous arm the parent and high-rate child jointly require 6,520~WU. The size intervention changes both feasible sets and the weight each transaction receives in the package rate $\sum_i f_i/\sum_i v_i$.
 
-All labels arrive at time zero in the simultaneous schedule. In \emph{children-late}, labels 1--5 arrive after the first block; in \emph{two-batch}, labels 3--5 and 9--11 do so. Remaining labels arrive at zero, and no child precedes its parent. Waiting starts at each label's own arrival; a ninth calendar block provides eight-block follow-up for late arrivals. An additional 300 fixtures extend seeds 40--99 for four-unit chain, star, and independent graphs and six-unit chain and independent graphs. Combined with the original forty seeds, these five cells have 100 seed units each. The ten-seed diagnostic reruns are not added as independent precision samples.
+The archived fixed-total-fee experiment uses $f_i=f_i^{326}$ at every size. Its 480 fixtures cross two size assignments, three arrival schedules, four topologies, two weight budgets, and ten fee seeds. With larger sizes, the same fee buys fewer satoshis per vByte. The fixed-rate and fixed-total-fee arms can therefore be compared at the same heterogeneous sizes on their ten common seeds. In \emph{children-late}, labels 1--5 arrive after block one. In \emph{two-batch}, labels 3--5 and 9--11 do so. Remaining labels arrive at time zero, and no child precedes its parent. A ninth calendar block gives late arrivals eight blocks of follow-up. A separate 300-fixture precision extension adds seeds 40--99 to five equal-size, simultaneous cells, bringing each to 100 seeds.
 
 We also replay the original 800 signed sets into the official Core v30.2 binary~\cite{bitcoin_core30}, pinned to commit \texttt{4d7d5f6b79d4c11c47e7a828d81296918fd11d4d}. Its checksum and eight builder signatures are verified. Both versions use the same inclusive weight budget; source inspection confirms the same strict capacity boundary. This comparison records actual first-block templates. It does not reconstruct v30 confirmation trajectories or isolate cluster mempool from all other changes between releases.
 
-\subsection{Uncertainty and reproducibility scope}
-The repeated unit is the fee-assignment seed. We compute paired differences within each seed and use 10,000 paired bootstrap draws for descriptive 95\% intervals~\cite{efron1979}. Transactions and bootstrap draws do not count as independent replications. Seeds recur across capacities and graphs, so cell estimates are not independent tests. The original surface uses forty seeds, targeted precision cells use 100, and size/arrival diagnostics use ten. Follow-up designs were fixed before their execution but after inspecting the baseline; they are exploratory, without a multiple-testing-adjusted confirmatory or Mainnet sampling claim.
+\subsection{Transaction sizes and dependencies in confirmed blocks}
+For market context, we sample \DependencyPublicBlocks{} Mainnet blocks at heights \(975780+72k\), \(k=0,\ldots,27\), spanning November 14--26, 2026 by header time. Raw blocks are retrieved from Mempool.space~\cite{mempoolraw2026} and verified for proof of work, transaction Merkle roots, witness commitments, counts, and weights. Among \DependencyPublicTransactions{} non-coinbase transactions, the pooled median, 95th, and 99th percentiles of virtual size are \DependencyPublicMedianVsize{}, \DependencyPublicPninetyfiveVsize{}, and \DependencyPublicPninetyNineVsize{}~vB, and only \DependencyPublicAboveBaseline\% exceed the 326-vB baseline. In addition, \DependencyPublicSameBlockChildren{} transactions (\DependencyPublicSameBlockShare\%) spend at least one output of an earlier non-coinbase transaction in the same block, with per-block shares ranging from 8.52\% to 94.92\%, while median full-block weight reaches \DependencyPublicMedianWeightShare\% of the protocol limit. These counts describe confirmed blocks only. Estimating CPFP prevalence or delay effects would require arrival times and the pending pool at selection.
 
-Fresh wallets yield different raw identifiers. Regeneration targets identical label-level fees, sizes, and graphs, with corresponding allocation metrics; captured bytes permit replay of the exact realization. The run retains an initial source snapshot and a recorded orchestration correction that carries mock time across node restarts. Previously completed fixtures were preserved. No treatment configuration was selected or removed in response to an observed outcome.
+\subsection{Uncertainty and reproducibility scope}
+The fee seed is the repeated unit. For each seed and graph, we compute Core minus each comparator, then pair those contrasts across size and fee treatments. We use 10,000 seed-level bootstrap draws for descriptive 95\% intervals~\cite{efron1979}. Seeds recur across cells. The baseline uses 40, the targeted precision cells use 100, and the fixed-total-fee cells use ten. The follow-up designs were fixed after viewing the baseline and before their own execution.
+
+Fresh wallets yield different raw identifiers. The archive retains the signed bytes, funding and selected blocks, and the manifest of each run so the exact realization can be replayed.
 
 \section{Results: redistribution and capacity effects}
-\input{generated/icbc_dependency/results_prose.tex}
+\input{generated/dependency/results_prose.tex}
 
 \subsection{Actual prior-version templates and optimal-fee gaps}
-On the original 800 fixtures, v30.2 and v31.0 select identical first-block sets in \ICBCVersionMatchedSets{} cases and different sets in \ICBCVersionDifferentSets{}. In the four-unit chain, the v31.0-minus-v30.2 fee contrast is \ICBCVersionFourChainFee{} sat. Mean optimal-fee gaps are \ICBCVersionFourChainNewGap\% for v31.0 and \ICBCVersionFourChainOldGap\% for v30.2; in the four-unit star they are \ICBCVersionFourStarNewGap\% and \ICBCVersionFourStarOldGap\%. At six units, the star instead favors v31.0 by \ICBCVersionSixStarFee{} sat. These are initial-template results under synthetic budgets, not v30 delay estimates or an isolated causal effect of cluster mempool.
+On the original 800 fixtures, v30.2 and v31.0 select identical first-block sets in \DependencyVersionMatchedSets{} cases and different sets in \DependencyVersionDifferentSets{}. In the four-unit chain, the v31.0-minus-v30.2 fee contrast is \DependencyVersionFourChainFee{} sat. Mean optimal-fee gaps are \DependencyVersionFourChainNewGap\% for v31.0 and \DependencyVersionFourChainOldGap\% for v30.2; in the four-unit star they are \DependencyVersionFourStarNewGap\% and \DependencyVersionFourStarOldGap\%. At six units, the star instead favors v31.0 by \DependencyVersionSixStarFee{} sat. These are initial-template results under synthetic budgets, not v30 delay estimates or an isolated causal effect of cluster mempool.
 
 \begin{table*}[t]
 \caption{100-seed precision cells: Core cluster minus scalar policy.}
@@ -138,24 +143,37 @@ On the original 800 fixtures, v30.2 and v31.0 select identical first-block sets 
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}r l r c c c c@{}}
 \toprule
 Budget & Graph & $n$ & {$\Delta R_U$ (blocks)} & {$\Delta F$ (sat)} & {$\Delta G$} & {$\Delta$ gap (pp)}\\\midrule
-\input{generated/icbc_dependency/precision_table.tex}
+\input{generated/dependency/precision_table.tex}
 \end{tabular*}
-\tablenote{Paired seed-level means and percentile bootstrap intervals; $F$ is first-block fee capture and gap is relative to the exact feasible fee optimum. Five targeted cells combine the original 40 seeds and 60 new seeds. Bootstrap draws are not additional experiments.}
+\tablenote{Paired seed-level means and percentile bootstrap intervals. $F$ is first-block fees and the gap is relative to the exact feasible fee optimum. Five targeted cells combine 40 original and 60 additional seeds.}
 \end{table*}
 
-In the 100-seed four-slot chain, unrelated waiting rises by \ICBCExtFourChainRU{} blocks (95\% interval \ICBCExtFourChainRUCI{}) and first-block fees by \ICBCExtFourChainFee{} sat (\ICBCExtFourChainFeeCI{}), while Gini remains unchanged and the Core-minus-scalar optimal-fee-gap contrast is \ICBCExtFourChainGap{} percentage points. The four-slot star has a Gini increase of \ICBCExtFourStarGini{} and a smaller fee gap; the six-slot chain's unrelated-wait contrast is \ICBCExtSixChainRU{} blocks. Results in Table~\ref{tab:precision_extension} use 100 independent fee seeds per cell.
+In the 100-seed four-slot chain, unrelated waiting rises by \DependencyExtFourChainRU{} blocks (95\% interval \DependencyExtFourChainRUCI{}) and first-block fees by \DependencyExtFourChainFee{} sat (\DependencyExtFourChainFeeCI{}), while Gini remains unchanged and the Core-minus-scalar optimal-fee-gap contrast is \DependencyExtFourChainGap{} percentage points. The four-slot star has a Gini increase of \DependencyExtFourStarGini{} and a smaller fee gap; the six-slot chain's unrelated-wait contrast is \DependencyExtSixChainRU{} blocks. Results in Table~\ref{tab:precision_extension} use 100 independent fee seeds per cell.
 
-Ten-seed size/arrival diagnostics show why the original contrast is conditional. In the four-slot chain, Core-minus-scalar unrelated burden changes from \ICBCDiagEqualSimRU{} blocks with equal sizes and simultaneous arrivals to \ICBCDiagHeteroSimRU{} (interval \ICBCDiagHeteroSimRUCI{}) with heterogeneous sizes; the full-cohort Gini contrast becomes \ICBCDiagHeteroSimGini{}. Under two-batch arrivals, the corresponding unrelated contrasts are \ICBCDiagEqualBatchRU{} and \ICBCDiagHeteroBatchRU{} blocks, with Gini contrasts \ICBCDiagEqualBatchGini{} and \ICBCDiagHeteroBatchGini{}. These exploratory cells are small, and their estimates vary jointly with transaction weight, fee rate, and each transaction's age at observation. They delimit the equal-size simultaneous result rather than establish a general effect.
+\subsection{Size at fixed individual fee rates}
+Table~\ref{tab:fixed_rate_size} separates the size effect at fixed rates from the effect of scaling fees at fixed sizes. In the mixed-size, fixed-rate chain, Core minus scalar is \DependencyFixedChainMixedUnrelated{} blocks for unrelated waiting, \DependencyFixedChainMixedMean{} blocks for the full-cohort mean, and \DependencyFixedChainMixedConfirmation{} percentage points for eight-block confirmation. The archived mixed-size chain at fixed total fees gives a \DependencyDiagHeteroSimRU{}-block unrelated contrast (\DependencyDiagHeteroSimRUCI{}). This exploratory comparison uses the ten common seeds; its interval touches zero and does not establish a conclusive fee-regime direction. Under two-batch arrivals in that fee regime, equal and mixed sizes give \DependencyDiagEqualBatchRU{} and \DependencyDiagHeteroBatchRU{} blocks. The supplement reports fees, utilization, confirmation counts, and dependency premiums for the fixed-rate runs.
+
+\begin{table*}[t]
+\caption{Unrelated restricted waiting in the four-unit size experiment (blocks).}
+\label{tab:fixed_rate_size}
+\pubtable\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+Graph & Core comparator & \thead{Equal size\\fixed rate} & \thead{Mixed sizes\\fixed rate} & \thead{Size effect\\at fixed rates} & \thead{Mixed sizes\\fixed total} & \thead{Fixed rate minus\\fixed total}\\\midrule
+\tablerows{generated/dependency/fixed_rate_table.tex}
+\end{tabular*}
+\tablenote{Each estimate starts with Core minus the named selector. The size effect subtracts the equal-size contrast from the mixed-size contrast at fixed rates. The last column subtracts the fixed-total-fee contrast at the same mixed sizes. The first three numeric columns use \DependencyFixedRateSeeds{} paired seeds and the final two use the ten common seeds. Brackets show descriptive 95\% paired-bootstrap intervals.}
+\end{table*}
 
 \begin{figure*}[t]
-\centering\includegraphics[width=.96\textwidth]{generated/icbc_dependency/allocation_tradeoffs.pdf}
+\centering\includegraphics[width=.96\textwidth]{generated/dependency/allocation_tradeoffs.pdf}
 \caption{Core minus scalar contrasts in the original matrix, averaged over forty paired fee assignments. Time differences are in scheduled blocks. A positive delay contrast means later confirmation for the fixed unrelated cohort. Fee capture is selected fees divided by the exact feasible optimum; it and Gini are dimensionless. First-block utilization is identical in every original cell (Table~\ref{tab:contrasts}). The two-slot column and oversized four-slot star chunks are capacity stress tests; the twelve-slot column is a no-congestion control.}
 \label{fig:tradeoffs}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.82\textwidth]{generated/icbc_dependency/figures/icbc_comparator_effects.pdf}
+\includegraphics[width=.82\textwidth]{generated/dependency/figures/comparator_effects.pdf}
 \caption{Comparator sensitivity and precision check. Positive values mean that Core assigns more unrelated restricted waiting. The left panel compares Core minus scalar with Core minus ancestor-package for the reported four-slot chain; the right panel compares the original 40-seed scalar contrast with the targeted 100-seed extension. Error bars are reported 95\% paired-bootstrap intervals. No unreported ancestor-package cells are inferred.}
 \label{fig:comparator_effects}
 \end{figure*}
@@ -168,7 +186,7 @@ Ten-seed size/arrival diagnostics show why the original contrast is conditional.
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r l S[table-format=1.3] c S[table-format=1.3] S[table-format=1.3]@{}}
 \toprule
 Slots & Graph & {$\Delta R_U$} & 95\% CI & {$\Delta U$} & {$\Delta G$}\\\midrule
-\tablerows{generated/icbc_dependency/contrast_table.tex}
+\tablerows{generated/dependency/contrast_table.tex}
 \end{tabular*}
 \tablenote{$\Delta R_U$: unrelated restricted delay (blocks); $\Delta U$: first-block utilization; $\Delta G$: full-cohort restricted-burden Gini. Positive differences denote increases under Core. CIs use a paired bootstrap over 40 fee seeds. Two-slot and oversized-chunk four-slot star cases are capacity stress tests.}
 \end{table}
@@ -204,28 +222,42 @@ In the third fixture, the 326-sat ancestor also has a 20,000-sat sibling child. 
 \subsection{Policy boundary and independent verification}
 The 64-transaction connected fixture is admitted. In the attempted 65-transaction chain, the first 64 transactions are admitted and the last is rejected with \texttt{too-large-cluster}. The rejection is recorded as a policy outcome, not a censored confirmation observation.
 
-The standalone parser imports no Core or generator code. It computes transaction and witness identifiers from raw bytes, derives fees from funding prevouts, calculates weights, extracts graph edges, identifies connected components, aggregates cluster and chunk totals, and verifies fee-rate-diagram concavity. It parses saved blocks, verifies transaction Merkle roots and scheduled timestamps, and reconstructs selected sets and terminal events. A second selector implementation uses fixed-point ancestor closure rather than the generator's recursive package construction. Exhaustive feasible-fee optima are cross-checked with a separate binary mixed-integer linear program solver. Direct event fractions, arithmetic means, and pairwise-distance Gini values cross-check the outcome estimator. Eight deliberate corruptions are rejected: altered fee, truncated transaction, changed signature witness, altered chunk weight, altered delay, duplicate terminal event, early censoring passed to a complete-cohort Gini calculation, and a damaged Merkle root. A closed-form three-outcome example checks competing-risk accounting independently of the selection experiment.
+The standalone parser reconstructs transaction identifiers, fees, weights, graph edges, chunk totals, and selected sets from archived bytes and RPC records. It verifies Merkle roots, block times, and fee-rate-diagram concavity. A second selector uses fixed-point ancestor closure. A binary mixed-integer solver cross-checks the exhaustive optima, while direct calculations cross-check confirmation incidence, mean delay, and Gini. Eight corruption tests cover fees, transaction bytes, witnesses, chunk weights, delays, terminal events, censoring, and Merkle roots. A closed-form example checks competing-risk accounting.
 
-\input{generated/icbc_dependency/verification_prose.tex}
+\input{generated/dependency/verification_prose.tex}
 
-\section{Related work, interpretation and limits}
-The contribution lies between fee-market economics and transaction-graph algorithms. Models of fees and congestion explain the incentives surrounding confirmation~\cite{easley2019,huberman2021,kamada2025}; fee-mechanism design evaluates payment rules and strategic behavior~\cite{roughgarden2024,stablefees2023}. Client-policy evidence shows why concrete implementation choices also matter~\cite{moser2015}. Holding bids and block times fixed lets the present design isolate an allocation mechanism, without inferring equilibrium responses from a change in priority. The comparison with linearization research~\cite{linearization2026} is equally specific: an algorithm's fee-rate ordering does not, by itself, characterize which unrelated transactions wait or whether the cohort's delay dispersion changes. Matched signed graphs, explicit comparators, and confirmation-count invariance make those downstream outcomes separately testable.
+For the fixed-rate experiment, an independent audit reconstructs \DependencyFixedRateFixtures{} fixtures and \DependencyFixedRateTrajectories{} trajectories, verifies exact label-level rates and first-block fee optima, and derives dependency premiums from raw fees and Core's initial chunks. The official v31.0 binary reproduces all \DependencyFixedRateReplayBlocks{} Core candidate block orders and initial chunk snapshots in this experiment.
 
-Several limits determine the strength of our conclusions. First, twelve-transaction synthetic cohorts, fixed fees, a fixed size assignment, and two staged schedules do not reproduce live traffic or strategic bidding. The size/arrival diagnostics have only ten fee seeds and deliberately stressed weight budgets. Second, candidate templates describe one node's local policy; published mining blocks and network propagation are different observations~\cite{decker2013,gervais2016}, and local policy is distinct from consensus security~\cite{bonneau2015}. Third, oversized chunks can be excluded at the tested budgets; these tail outcomes do not represent typical full blocks. Fourth, transaction Gini is not inequality among identified users, and a replaced identifier is not a user's payment intent. Finally, the eight-block horizon truncates waiting; infinite-horizon outcomes and v30 delay trajectories require additional designs.
+\section{Related Work and Discussion}
+\subsection{Related Work}
+Aronoff, Praizner, and Sabouri~\cite{aronoff2026} estimate the link between fee-rate priority, congestion, and confirmation delay from node-level observations. Our benchmark adds a matched-demand comparison of how alternative ordering rules redistribute waiting across transaction identities.
 
-Independent replay establishes agreement with the specified binaries on captured inputs and reconstructs the numerical claims. It cannot prove external economic validity, consistent with the distinction between simulation verification and validation~\cite{sargent2013}. Fee capture is not miner profit without accounting for other costs, and waiting time is not a welfare loss without defensible time values and transaction purposes. No Mainnet event history or multi-node observation has been collected for this study. That optional extension has a separate evidence gate and is not silently replaced by Regtest claims.
+Yang, Wang, and Cui~\cite{yang2021queuescalping} study queue scalping, in which intermediaries join a congested service queue to resell their places. Their model shows that throughput, consumer surplus, and social welfare can respond differently to priority intermediation. CPFP has a different mechanism because a child's fee can raise the selection rate of a dependency package without resale of a queue position. Both settings raise the economic question of how access to scarce service priority redistributes waiting.
 
-\balance
+\subsection{Economic Interpretation}
+An earlier confirmation for one transaction can shift waiting to another even when throughput and the waiting distribution remain fixed. Holding individual fee rates fixed preserves both the capacity and package-weight channels of that redistribution, as larger transactions can alter what fits and how much a high-rate member contributes to the package rate. The resulting delay and revenue contrasts describe allocation conditional on the offered transactions and block schedule.
+
+\section{Limitations}
+\emph{Design.} Twelve-transaction synthetic cohorts, imposed fee schedules, limited graphs and arrival patterns, and narrow capacity budgets delimit the experiment. Oversized chunks can be excluded for the whole stress run, and the exploratory size results condition on one assignment of sizes to labels. \emph{External validity.} Local Regtest templates and replay verify the tested implementation~\cite{sargent2013}, whereas Mainnet propagation, miner behavior, and consensus security require different evidence~\cite{decker2013,gervais2016,bonneau2015}.
+
+\emph{Economic interpretation.} The Gini measures dispersion across transaction identifiers, whereas user-level inequality, welfare, and miner profit require information on ownership, time values, and costs. \emph{Observation.} Eight scheduled blocks bound observed delay, a replaced identifier need not represent a lost payment, and the v30.2 comparison observes first-block choices only.
+
 \section{Conclusion}
-Dependency-aware selection reorders transaction confirmations without necessarily altering aggregate mean delay or Gini, and the direction of this redistribution depends on the benchmark selector, transaction sizes, and arrival conditions. This evidence comes from single-node Regtest runs with twelve synthetic transactions, fixed fees, constrained budgets, and an eight-block horizon; transaction identifiers do not reveal user identities, and confirmation delay is not a welfare measure. Multi-node Mainnet observations and models with endogenous fee bidding are needed to determine when this redistribution occurs under production traffic and whether it has user-welfare consequences.
+In the equal-size four-slot chain, Core reallocates unrelated waiting relative to both named comparators while aggregate mean delay and Gini remain fixed under equal per-slot confirmation counts. With mixed sizes at fixed individual fee rates, the chain's unrelated-wait contrast against scalar selection is zero while the whole cohort waits longer, whereas the star's contrast changes direction. A fee bump therefore separates two analytical questions for block selection: which transactions confirm earlier and who waits in their place, and whether the cohort's delay distribution changes with it.
 
 \section*{Reproducibility}
 \ifdefined\AnonymousBuild
-The code, manuscript source, compact result summaries, and integrity manifests are retained with the submission materials. The complete signed-transaction, funding-block, RPC-capture, extension-fixture, and v30.2-template archive remains locally retained and is not included in the public release.
+The experimental archive retains signed transactions, funding blocks, RPC captures, version-comparison templates and integrity manifests. A digest-pinned container verifies offline numerical reconstruction.
 \else
 The public release provides the code, manuscript source, compact result summaries, and integrity manifests through the linked GitHub repository; the linked Hugging Face page currently serves as a data index. The complete signed-transaction, funding-block, RPC-capture, extension-fixture, and v30.2-template archive remains locally retained and is not included in this public release.
+A digest-pinned Python container checks offline numerical reconstruction. Artifact version: \ReleaseTimestamp.
 \fi
-A digest-pinned Python container checks offline numerical reconstruction. This document release was frozen at \ReleaseTimestamp; that timestamp is an artifact identifier, not a Mainnet observation window. Experimental statements are tied to the archived execution and verification artifacts.
+
+\ifdefined\AnonymousBuild
+\else
+\section*{Acknowledgment}
+Generative AI tools provided limited assistance with selected manuscript wording and portions of the experimental, verification, and analysis code. The authors checked the reported results and remain responsible for the submitted content.
+\fi
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

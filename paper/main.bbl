@@ -131,6 +131,12 @@ P.~K. Andersen, R.~B. Geskus, T.~de~Witte, and H.~Putter, ``Competing risks in
   \url{https://github.com/bitcoin/bitcoin/tree/v30.2}
 \BIBentrySTDinterwordspacing
 
+\bibitem{mempoolraw2026}
+\BIBentryALTinterwordspacing
+{Mempool.space}, ``{Bitcoin} mainnet raw blocks,'' Public REST API, 2026.
+  [Online]. Available: \url{https://mempool.space/docs/api/rest#get-block-raw}
+\BIBentrySTDinterwordspacing
+
 \bibitem{efron1979}
 B.~Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{The
   Annals of Statistics}, vol.~7, no.~1, pp. 1--26, 1979.
@@ -149,6 +155,24 @@ D.~A. Harding and P.~Todd, ``{BIP} 125: Opt-in full replace-by-fee signaling,''
   \url{https://github.com/bitcoin/bitcoin/blob/v31.0/doc/policy/mempool-replacements.md}
 \BIBentrySTDinterwordspacing
 
+\bibitem{aronoff2026}
+\BIBentryALTinterwordspacing
+D.~Aronoff, K.~Praizner, and A.~Sabouri, ``A model and estimation of the
+  {Bitcoin} transaction fee,'' arXiv:2604.17183v1, 2026. [Online]. Available:
+  \url{https://arxiv.org/abs/2604.17183v1}
+\BIBentrySTDinterwordspacing
+
+\bibitem{yang2021queuescalping}
+\BIBentryALTinterwordspacing
+L.~Yang, Z.~Wang, and S.~Cui, ``A model of queue scalping,'' \emph{Management
+  Science}, vol.~67, no.~11, pp. 6803--6821, 2021. [Online]. Available:
+  \url{https://doi.org/10.1287/mnsc.2020.3865}
+\BIBentrySTDinterwordspacing
+
+\bibitem{sargent2013}
+R.~G. Sargent, ``Verification and validation of simulation models,''
+  \emph{Journal of Simulation}, vol.~7, no.~1, pp. 12--24, 2013.
+
 \bibitem{decker2013}
 C.~Decker and R.~Wattenhofer, ``Information propagation in the {Bitcoin}
   network,'' in \emph{2013 IEEE Thirteenth International Conference on
@@ -165,9 +189,5 @@ J.~Bonneau, A.~Miller, J.~Clark, A.~Narayanan, J.~A. Kroll, and E.~W. Felten,
   ``{SoK}: Research perspectives and challenges for {Bitcoin} and
   cryptocurrencies,'' in \emph{2015 IEEE Symposium on Security and Privacy},
   2015, pp. 104--121.
-
-\bibitem{sargent2013}
-R.~G. Sargent, ``Verification and validation of simulation models,''
-  \emph{Journal of Simulation}, vol.~7, no.~1, pp. 12--24, 2013.
 
 \end{thebibliography}

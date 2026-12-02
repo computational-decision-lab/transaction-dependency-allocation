@@ -57,12 +57,20 @@ class StudyNode(Node):
         require(not self.call('getrawmempool'),'restart did not clear mempool')
 
 
-def create(node,topology,seed,size_mode,arrival_mode):
-    graph=TOPOLOGIES[topology]
+def fixture_fees(seed, factors, fee_mode):
+    require(fee_mode in ('fixed_total', 'fixed_rate'), 'unknown fee treatment')
     rates=random.Random(seed).sample(range(2,121),12)
     rates[0]=1;rates[1]=160+seed%19
-    fees=[r*326+i for i,r in enumerate(rates)]
+    baseline = [rate * 326 + label for label, rate in enumerate(rates)]
+    if fee_mode == 'fixed_rate':
+        return [fee * factor for fee, factor in zip(baseline, factors)]
+    return baseline
+
+
+def create(node,topology,seed,size_mode,arrival_mode,fee_mode='fixed_total'):
+    graph=TOPOLOGIES[topology]
     factors=[1,4,2,1,2,4,1,2,4,1,2,4] if size_mode=='heterogeneous' else [1]*12
+    fees=fixture_fees(seed,factors,fee_mode)
     arrivals=([0]*12 if arrival_mode=='simultaneous' else
               [0,600,600,600,600,600,0,0,0,0,0,0] if arrival_mode=='children_late' else
               [0,0,0,600,600,600,0,0,0,600,600,600])
@@ -111,7 +119,7 @@ def trial(node,data,policy,budget,address,start,horizon=8):
     parsed=reconstruct(data);byid={t['txid']:t for t in parsed}
     original={t['txid']:t for t in data['transactions']}
     arrivals={t['txid']:t['arrival_seconds'] for t in data['transactions']}
-    remaining={};inserted=set();events=[];blocks=[]
+    remaining={};inserted=set();events=[];blocks=[];initial_mempool=None
     # Every label receives eight blocks of follow-up from its own arrival.
     last_step=horizon+max(arrivals.values())//600
     for step in range(1,last_step+1):
@@ -127,6 +135,16 @@ def trial(node,data,policy,budget,address,start,horizon=8):
         before=node.call('getrawmempool',False,True)
         require(set(before['txids'])==set(remaining),'unexpected mempool removal')
         node.call('setmocktime',start+600*step)
+        if step == 1 and policy == 'cluster' and data.get('fee_mode') == 'fixed_rate':
+            raw_mempool=node.call('getrawmempool',True)
+            seen=set();clusters=[]
+            for txid in raw_mempool:
+                if txid not in seen:
+                    cluster=node.call('getmempoolcluster',txid)
+                    clusters.append(cluster)
+                    seen.update(x for chunk in cluster['chunks'] for x in chunk['txs'])
+            initial_mempool=dict(raw_mempool=raw_mempool,clusters=clusters,
+                                 feerate_diagram=node.call('getmempoolfeeratediagram'))
         template=node.call('getblocktemplate',{'rules':['segwit']}) if policy=='cluster' else None
         chosen=[t['txid'] for t in template['transactions']] if template else select(list(remaining.values()),budget,policy)
         validate_selection(list(remaining.values()),chosen,budget)
@@ -154,8 +172,11 @@ def trial(node,data,policy,budget,address,start,horizon=8):
         burdens=[e['time']/600 if e['cause']=='confirmed' else horizon for e in es]
         return dict(mean_burden=sum(burdens)/len(burdens),gini=gini(burdens),
                     confirmation_incidence=sum(e['cause']=='confirmed' for e in es)/len(es),burdens=burdens)
-    return dict(policy=policy,budget=budget,horizon_seconds=600*horizon,blocks=blocks,events=events,
+    result=dict(policy=policy,budget=budget,horizon_seconds=600*horizon,blocks=blocks,events=events,
                 outcomes=metrics(events),unrelated_outcomes=metrics([e for e in events if e['label']>=6]))
+    if initial_mempool is not None:
+        result['initial_mempool']=initial_mempool
+    return result
 
 
 def matrix():
@@ -177,28 +198,45 @@ def matrix():
     return jobs
 
 
+def fixed_rate_matrix(seed_count):
+    return [dict(capacity=4,size_mode=size,arrival_mode='simultaneous',seed=seed,
+                 topology=topology,family='fixed_rate_size',fee_mode='fixed_rate')
+            for seed in range(seed_count) for topology in ('chain','star')
+            for size in ('equal','heterogeneous')]
+
+
 def main():
     ap=argparse.ArgumentParser(__doc__)
     ap.add_argument('--binary',type=Path,required=True)
     ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--limit',type=int)
     ap.add_argument('--resume',action='store_true')
+    ap.add_argument('--fixed-rate-seeds',type=int,choices=(10,40),
+                    help='run the paired four-unit Chain/Star size experiment')
     args=ap.parse_args()
-    jobs=matrix()
+    if args.fixed_rate_seeds and args.resume:
+        ap.error('fixed-rate runs require a fresh output directory')
+    jobs=fixed_rate_matrix(args.fixed_rate_seeds) if args.fixed_rate_seeds else matrix()
+    if args.fixed_rate_seeds:
+        require(not args.output.exists(),'fixed-rate runs require a fresh output directory')
+    fee_matching=('label fees scale exactly with virtual size; the original label fee rates are held fixed'
+                  if args.fixed_rate_seeds else
+                  'label fees fixed across size, arrival, topology and selector treatments')
     args.output.mkdir(parents=True,exist_ok=True)
     if not (args.output/'design.json').exists():
         dump(args.output/'design.json',dict(created_unix=time.time(),jobs=jobs,
             status='fixed_before_execution',classification='exploratory_followup',source_commit=COMMIT,
             binary_sha256=sha256(args.binary.read_bytes()).hexdigest(),
             source_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-            fee_matching='label fees fixed across size, arrival, topology and selector treatments',
+            fee_matching=fee_matching,
             arrival_rule='arrivals immediately after prior block; latency from own arrival',
             horizon='4800 seconds per transaction; extra calendar block for late arrivals',
             size_construction='Taproot output count 6/13/28; padding data payload 0/14/21 bytes; exact vsize 326/652/1304'))
         for name in ['extension_runner.py','runner.py','independent.py']:
             target=args.output/'source_snapshot'/name;target.parent.mkdir(exist_ok=True)
             target.write_bytes((Path(__file__).parent/name).read_bytes())
-    if args.limit:jobs=[jobs[i] for i in [0,2,3,42,83,122,163,201]][:args.limit]
+    if args.limit:
+        jobs=jobs[:args.limit] if args.fixed_rate_seeds else [jobs[i] for i in [0,2,3,42,83,122,163,201]][:args.limit]
     runtime=Path('/dev/shm')/('pow_'+args.output.name)
     require(not runtime.exists() or args.resume,'use a fresh runtime directory')
     runtime.mkdir(exist_ok=args.resume)
@@ -242,7 +280,8 @@ def main():
                 dump(args.output/'setup_blocks.json',setup)
                 for policy in ['scalar','ancestor','cluster']:
                     for raw in setup:require(nodes[policy].call('submitblock',raw) is None,'setup rejected')
-            data=create(generator,job['topology'],job['seed'],job['size_mode'],job['arrival_mode'])
+            data=create(generator,job['topology'],job['seed'],job['size_mode'],job['arrival_mode'],
+                        job.get('fee_mode','fixed_total'))
             data.update(job);data['node_flags']=generator.flags
             generator.call('setmocktime',mocktime+6600)
             cleanup=generator.call('generateblock',mine_address,[t['txid'] for t in data['transactions']])
@@ -262,7 +301,8 @@ def main():
             dump(target,data);count+=1
             if count%10==0:print(json.dumps(dict(completed=count,total=len(jobs),fixture=ident)),flush=True)
         dump(args.output/'execution.json',dict(status='completed',fixtures=len(jobs),trajectories=len(jobs)*3,
-             scope='pilot' if args.limit else 'full extension',runtime=str(runtime)))
+             scope='pilot' if args.limit else 'fixed-rate size experiment' if args.fixed_rate_seeds
+             else 'full extension',runtime=str(runtime)))
     finally:
         for node in nodes.values():node.close()
         for ledger in ledgers.values():ledger.close()

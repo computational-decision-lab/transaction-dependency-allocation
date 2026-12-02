@@ -1,0 +1,149 @@
+\input{../common_preamble.tex}
+\input{../../generated/dependency/numbers.tex}
+\input{../../generated/dependency/version_numbers.tex}
+\input{../../generated/dependency/fixed_rate_numbers.tex}
+\input{../../generated/dependency/public_block_context.tex}
+\input{../../generated/release_stamp.tex}
+\title[Dependency and blockspace allocation]{Who Pays for the Parent?}
+\subtitle{Transaction Dependency, Blockspace Allocation, and Confirmation-Delay Redistribution in Bitcoin}
+\author{Anonymous submission}
+\institute{Research Study}
+\date{\ReleaseTimestamp}
+\graphicspath{{../../}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vfill\centering\small
+  When blockspace is scarce, a high-fee child can move its parent into an earlier block. Which unrelated transactions wait instead?\par
+  \textcolor{papergray}{Controlled signed transactions in Bitcoin Core v31.0 on Regtest.}
+\end{frame}
+
+\begin{frame}{A child's fee can move its parent up the queue}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Mechanism}
+        Child Pays for Parent (CPFP) lets a child's fee raise the package fee rate. Selecting the child requires selecting its unconfirmed ancestors.
+      \end{block}
+      \begin{block}{Question}
+        When the package takes an early slot, who moves to a later block?
+      \end{block}
+    \column{0.47\textwidth}
+      \begin{alertblock}{Three separate outcomes}
+        \begin{enumerate}\tightitem
+          \item Which identities confirm first?
+          \item How much delay is redistributed?
+          \item Does the aggregate delay distribution change?
+        \end{enumerate}
+      \end{alertblock}
+  \end{columns}
+  \vfill\centering\small A priority gain is not by itself an efficiency or welfare result.
+\end{frame}
+
+\begin{frame}{Same waiting times, different transactions}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.57\textwidth}
+      \centering\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{generated/dependency/figures/confirmation_order_mechanism.pdf}
+    \column{0.38\textwidth}
+      \begin{block}{Confirmation-count invariance}
+        With simultaneous arrivals, common block times, and matching confirmations per block, the waiting-time multiset is fixed even when identities change.
+      \end{block}
+      \begin{alertblock}{Illustration}
+        Both selectors yield $\{1,1,2,2\}$ blocks. The unrelated pair waits one additional block under package selection.
+      \end{alertblock}
+  \end{columns}
+  \source{Analytical illustration, not a Mainnet estimate.}
+\end{frame}
+
+\begin{frame}{800 matched transaction sets on Regtest}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+      \begin{block}{Matched matrix}
+        40 fee seeds $\times$ 5 graph topologies $\times$ 4 slot budgets = 800 signed fixtures. Each fixture contains twelve equal-size transactions with simultaneous arrival.
+      \end{block}
+      \begin{block}{Selectors}
+        Scalar and ancestor-package rules are explicit counterfactuals. Core v31.0 supplies the dependency-aware template.
+      \end{block}
+    \column{0.47\textwidth}
+      \begin{alertblock}{Fixed-rate extension}
+        160 fixtures, 480 trajectories, and 40 paired seeds vary 326/652/1,304-vB sizes while holding each label's sat/vB fixed.
+      \end{alertblock}
+      \begin{block}{Confirmed-block context}
+        In \DependencyPublicBlocks{} Mainnet blocks, median size was \DependencyPublicMedianVsize{}~vB and the 99th percentile was \DependencyPublicPninetyNineVsize{}~vB.
+        Sizes and dependencies are measured after inclusion.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The comparison rule changes who waits longer}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.59\textwidth}
+      \pubtable
+      \begin{tabularx}{\linewidth}{@{}Yrr@{}}
+        \toprule
+        Contrast in four-slot chain & {Unrelated wait} & {First-block fees} \\
+        \midrule
+        Core v31.0 $-$ scalar & +\DependencyFourChainDelay{} blocks & +\DependencyFourChainFee{} sat \\
+        Core v31.0 $-$ ancestor-package & \DependencyFourChainAncestorDelay{} blocks & \DependencyFourChainAncestorFee{} sat \\
+        \bottomrule
+      \end{tabularx}
+      \source{40 paired seeds; seed-level 95\% intervals are reported in the paper.}
+    \column{0.36\textwidth}
+      \begin{alertblock}{Reading the result}
+        Unrelated transactions wait longer under Core than under scalar, and less under Core than under ancestor-package. Mean delay and Gini stay fixed.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Size changes the result at fixed fee rates}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+      \begin{block}{What changes}
+        Each label keeps its individual fee rate as size moves from 326 to 652 or 1,304 vB. Total fees scale with size while the 5,216-WU budget stays fixed.
+      \end{block}
+      \begin{alertblock}{Four-slot chain}
+        Core $-$ scalar unrelated wait changes from +0.583 blocks at equal size to 0.000 at mixed size. The full-cohort mean wait still rises +0.250 blocks and confirmation share falls 33.33 percentage points.
+      \end{alertblock}
+    \column{0.47\textwidth}
+      \begin{alertblock}{Four-slot star}
+        Equal size: +0.546 blocks\;[0.429, 0.667].\\
+        Mixed sizes at fixed rates: -0.212 blocks\;[-0.300, -0.129].
+      \end{alertblock}
+      \begin{block}{Four-slot chain, fixed total fees}
+        Across ten exploratory seeds, Core minus scalar is $-0.150$ blocks, with a 95\% interval of $[-0.300,\,0.000]$.
+      \end{block}
+  \end{columns}
+  \source{Fixed individual fee rates use 40 paired seeds; size and arrival conditions are synthetic stress cases.}
+\end{frame}
+
+\begin{frame}{How much of the feasible fee total does Core collect?}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+      \metric{\linewidth}{Core templates replayed}{\DependencyReplayFixtures{} matched fixtures}
+      \metric{\linewidth}{v30.2 / v31.0 same initial set}{\DependencyVersionMatchedSets{} / 800}
+    \column{0.47\textwidth}
+      \begin{block}{Feasible-fee benchmark}
+        We enumerate dependency-closed sets within the weight budget to find the exact maximum first-block fee total.
+      \end{block}
+      \begin{alertblock}{Release comparison}
+        In the four-slot chain, v31.0 falls 1.817\% short of that maximum on average. The v30.2 average gap is 0.646\%. This is a comparison of the full releases' first-block templates.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Who pays for the parent?}
+  \begin{alertblock}{Who waits depends on the rule and the graph}
+    A child can help its parent confirm sooner. In some cases unrelated transactions wait longer while mean delay and Gini stay the same.
+  \end{alertblock}
+  \vspace{0.45em}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.31\textwidth}\metric{\linewidth}{Identity}{who confirms first}
+    \column{0.31\textwidth}\metric{\linewidth}{Aggregate}{mean and Gini}
+    \column{0.31\textwidth}\metric{\linewidth}{Boundary}{size, topology, comparator}
+  \end{columns}
+  \vfill
+  \centering\bfseries\color{paperblue}Use matched transactions to test who waits as well as how long.
+\end{frame}
+
+\end{document}
